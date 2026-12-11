@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doctor }}</title>
+</head>
+<body>
+    <h1>{{ doctor }}</h1>
+
+    <p><strong>Username :</strong> {{ doctor.username }}</p>
+    <p><strong>N° d'inscription :</strong> {{ doctor.license_number }}</p>
+    <p><strong>Téléphone :</strong> {{ doctor.phone }}</p>
+    <p><strong>E-mail :</strong> {{ doctor.email|default:"—" }}</p>
+
+    <h2>Spécialités</h2>
+    <ul>
+        {% for s in doctor.specialties.all %}
+            <li>{{ s.name }}</li>
+        {% empty %}
+            <li>Aucune spécialité</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Rendez-vous</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Date</th>
+            <th>Patient</th>
+            <th>Durée</th>
+            <th>Statut</th>
+        </tr>
+        {% for rdv in rdvs %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ rdv.patient }}</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td>{{ rdv.get_status_display }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Aucun rendez-vous</td></tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{% url 'liste_medecins' %}">← Retour à la liste</a></p>
+</body>
+</html>

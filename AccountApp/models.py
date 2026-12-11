@@ -25,7 +25,9 @@ class Specialty(models.Model):
 
     def __str__(self):
         return self.name
-
+    class Meta:
+        verbose_name = "Spécialité"
+        verbose_name_plural = "Spécialités"
 
 class Doctor(User):
     license_number = models.CharField(
@@ -38,7 +40,9 @@ class Doctor(User):
 
     def __str__(self):
         return f"Dr {self.first_name} {self.last_name}"
-
+    class Meta:
+        verbose_name = "Médecin"
+        verbose_name_plural = "Médecins"
 
 class Patient(User):
     national_id = models.CharField(
@@ -54,3 +58,7 @@ class Patient(User):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+    class Meta:
+        verbose_name = "Patient"
+        verbose_name_plural = "Patients"

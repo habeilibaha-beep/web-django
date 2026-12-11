@@ -39,6 +39,8 @@ class Appointment(models.Model):
     )
 
     class Meta:
+        verbose_name = "Rendez-vous"
+        verbose_name_plural = "Rendez-vous"
         ordering = ['appointment_date']
         constraints = [
             models.UniqueConstraint(
